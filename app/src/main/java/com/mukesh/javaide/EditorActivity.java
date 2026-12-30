@@ -42,6 +42,7 @@ public class EditorActivity extends Activity {
         setupButton(R.id.btn_redo, v -> {
             if (editor.canRedo()) editor.redo();
         });
+        setupButton(R.id.btn_find, v -> editor.beginSearchMode());
         setupButton(R.id.btn_select_all, v -> editor.selectAll());
         setupButton(R.id.btn_copy, v -> editor.copyText());
         setupButton(R.id.btn_paste, v -> editor.pasteText());
