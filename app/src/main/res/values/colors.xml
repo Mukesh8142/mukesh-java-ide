@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Mukesh brand palette: orange, red, black, white -->
+    <color name="mukesh_orange">#FF7A00</color>
+    <color name="mukesh_deep_orange">#E85D04</color>
+    <color name="mukesh_glow_orange">#FF9E40</color>
+    <color name="mukesh_dark_red">#9D0208</color>
+    <color name="mukesh_black">#0B0B0B</color>
+    <color name="mukesh_card_black">#B3000000</color>
+    <color name="mukesh_white">#FFFFFF</color>
+    <color name="mukesh_warm_white">#FFF8F2</color>
+
+    <!-- Text colours -->
+    <color name="mukesh_text_primary">#FFFFFF</color>
+    <color name="mukesh_text_secondary">#B0B0B0</color>
+    <color name="mukesh_text_dark">#1A1A1A</color>
+
+</resources>
