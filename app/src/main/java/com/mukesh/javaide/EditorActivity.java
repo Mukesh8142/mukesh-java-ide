@@ -2,6 +2,8 @@ package com.mukesh.javaide;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 
 import io.github.rosemoe.sora.langs.java.JavaLanguage;
 import io.github.rosemoe.sora.widget.CodeEditor;
@@ -16,16 +18,44 @@ public class EditorActivity extends Activity {
             + "    }\n"
             + "}\n";
 
+    private static final float MIN_FONT_SIZE = 8f;
+    private static final float MAX_FONT_SIZE = 30f;
+
+    private CodeEditor editor;
+    private float fontSize = 14f;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_editor);
 
-        CodeEditor editor = findViewById(R.id.code_editor);
+        editor = findViewById(R.id.code_editor);
         editor.setColorScheme(new SchemeDarcula());
         editor.setEditorLanguage(new JavaLanguage());
         editor.setLineNumberEnabled(true);
-        editor.setTextSize(14);
+        editor.setTextSize(fontSize);
         editor.setText(DEFAULT_CODE);
+
+        setupButton(R.id.btn_undo, v -> {
+            if (editor.canUndo()) editor.undo();
+        });
+        setupButton(R.id.btn_redo, v -> {
+            if (editor.canRedo()) editor.redo();
+        });
+        setupButton(R.id.btn_select_all, v -> editor.selectAll());
+        setupButton(R.id.btn_copy, v -> editor.copyText());
+        setupButton(R.id.btn_paste, v -> editor.pasteText());
+        setupButton(R.id.btn_font_minus, v -> changeFontSize(-2f));
+        setupButton(R.id.btn_font_plus, v -> changeFontSize(2f));
+    }
+
+    private void setupButton(int id, View.OnClickListener listener) {
+        Button button = findViewById(id);
+        button.setOnClickListener(listener);
+    }
+
+    private void changeFontSize(float change) {
+        fontSize = Math.max(MIN_FONT_SIZE, Math.min(MAX_FONT_SIZE, fontSize + change));
+        editor.setTextSize(fontSize);
     }
 }
