@@ -1,8 +1,8 @@
 package com.mukesh.javaide;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
 
 public class MainActivity extends Activity {
 
@@ -11,7 +11,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        // Button clicks are connected in a later step.
-        Toast.makeText(this, "Dashboard loaded", Toast.LENGTH_SHORT).show();
+        findViewById(R.id.btn_new_project).setOnClickListener(v ->
+                startActivity(new Intent(this, EditorActivity.class)));
     }
 }
