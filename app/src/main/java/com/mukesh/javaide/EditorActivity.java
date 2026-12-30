@@ -3,6 +3,7 @@ package com.mukesh.javaide;
 import android.app.Activity;
 import android.os.Bundle;
 
+import io.github.rosemoe.sora.langs.java.JavaLanguage;
 import io.github.rosemoe.sora.widget.CodeEditor;
 import io.github.rosemoe.sora.widget.schemes.SchemeDarcula;
 
@@ -22,6 +23,7 @@ public class EditorActivity extends Activity {
 
         CodeEditor editor = findViewById(R.id.code_editor);
         editor.setColorScheme(new SchemeDarcula());
+        editor.setEditorLanguage(new JavaLanguage());
         editor.setLineNumberEnabled(true);
         editor.setTextSize(14);
         editor.setText(DEFAULT_CODE);
