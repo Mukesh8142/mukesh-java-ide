@@ -24,4 +24,5 @@ dependencies {
     implementation 'io.github.Rosemoe.sora-editor:editor:0.23.6'
     implementation 'io.github.Rosemoe.sora-editor:language-java:0.23.6'
     implementation 'org.eclipse.jdt:ecj:3.23.0'
+    implementation 'com.android.tools:r8:8.5.35'
 }
