@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_dashboard"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginTop="32dp"
+            android:src="@mipmap/ic_launcher"
+            android:contentDescription="Mukesh logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="MUKESH"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1"
+            android:textColor="@color/mukesh_white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Java Offline IDE"
+            android:textSize="18sp"
+            android:textColor="@color/mukesh_glow_orange" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Welcome back"
+            android:textSize="16sp"
+            android:textColor="@color/mukesh_text_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Created by Mukesh"
+            android:textSize="14sp"
+            android:textColor="@color/mukesh_text_secondary" />
+
+        <Button
+            android:id="@+id/btn_new_project"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="New Project"
+            android:textColor="@color/mukesh_white"
+            android:backgroundTint="@color/mukesh_orange" />
+
+        <Button
+            android:id="@+id/btn_open_project"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Open Project"
+            android:textColor="@color/mukesh_white"
+            android:backgroundTint="@color/mukesh_dark_red" />
+
+        <Button
+            android:id="@+id/btn_recent_projects"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Recent Projects"
+            android:textColor="@color/mukesh_white"
+            android:backgroundTint="@color/mukesh_card_black" />
+
+        <Button
+            android:id="@+id/btn_examples"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Java Examples Library"
+            android:textColor="@color/mukesh_white"
+            android:backgroundTint="@color/mukesh_card_black" />
+
+        <Button
+            android:id="@+id/btn_settings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="32dp"
+            android:text="Settings"
+            android:textColor="@color/mukesh_white"
+            android:backgroundTint="@color/mukesh_card_black" />
+
+    </LinearLayout>
+
+</ScrollView>
