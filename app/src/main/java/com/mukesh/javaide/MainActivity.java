@@ -2,18 +2,16 @@ package com.mukesh.javaide;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.widget.TextView;
+import android.widget.Toast;
 
 public class MainActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_dashboard);
 
-        TextView text = new TextView(this);
-        text.setText("Mukesh Java Offline IDE\nBuild test OK");
-        text.setTextSize(22);
-        text.setPadding(48, 96, 48, 48);
-        setContentView(text);
+        // Button clicks are connected in a later step.
+        Toast.makeText(this, "Dashboard loaded", Toast.LENGTH_SHORT).show();
     }
 }
