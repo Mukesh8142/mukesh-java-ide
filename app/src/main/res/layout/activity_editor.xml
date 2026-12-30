@@ -32,7 +32,7 @@
             android:paddingStart="2dp"
             android:paddingEnd="2dp"
             android:text="Undo"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textColor="@color/mukesh_white"
             android:backgroundTint="@color/mukesh_card_black" />
 
@@ -46,7 +46,21 @@
             android:paddingStart="2dp"
             android:paddingEnd="2dp"
             android:text="Redo"
-            android:textSize="11sp"
+            android:textSize="10sp"
+            android:textColor="@color/mukesh_white"
+            android:backgroundTint="@color/mukesh_card_black" />
+
+        <Button
+            android:id="@+id/btn_find"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
+            android:text="Find"
+            android:textSize="10sp"
             android:textColor="@color/mukesh_white"
             android:backgroundTint="@color/mukesh_card_black" />
 
@@ -60,7 +74,7 @@
             android:paddingStart="2dp"
             android:paddingEnd="2dp"
             android:text="All"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textColor="@color/mukesh_white"
             android:backgroundTint="@color/mukesh_card_black" />
 
@@ -74,7 +88,7 @@
             android:paddingStart="2dp"
             android:paddingEnd="2dp"
             android:text="Copy"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textColor="@color/mukesh_white"
             android:backgroundTint="@color/mukesh_card_black" />
 
@@ -88,7 +102,7 @@
             android:paddingStart="2dp"
             android:paddingEnd="2dp"
             android:text="Paste"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textColor="@color/mukesh_white"
             android:backgroundTint="@color/mukesh_card_black" />
 
@@ -102,7 +116,7 @@
             android:paddingStart="2dp"
             android:paddingEnd="2dp"
             android:text="A-"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textColor="@color/mukesh_white"
             android:backgroundTint="@color/mukesh_dark_red" />
 
@@ -116,7 +130,7 @@
             android:paddingStart="2dp"
             android:paddingEnd="2dp"
             android:text="A+"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textColor="@color/mukesh_white"
             android:backgroundTint="@color/mukesh_orange" />
 
