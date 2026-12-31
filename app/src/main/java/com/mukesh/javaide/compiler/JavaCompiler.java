@@ -27,13 +27,6 @@ public class JavaCompiler {
         }
     }
 
-    /**
-     * Compiles one Java source file offline.
-     * Step 1: ECJ turns the source into .class files.
-     * Step 2: D8 turns the .class files into Android bytecode (.dex).
-     * Any failure, including serious JVM errors, is returned as text
-     * so the app shows it instead of closing.
-     */
     public static Result compile(File workDir, String fileName, String source) {
         try {
             File srcDir = new File(workDir, "src");
@@ -44,6 +37,11 @@ public class JavaCompiler {
             dexDir.mkdirs();
             clearDir(classDir);
             clearDir(dexDir);
+
+            String bootPath = findAndroidCoreLibraries();
+            if (bootPath == null) {
+                return new Result(false, "Could not find Android's Java core library files on this phone.");
+            }
 
             File sourceFile = new File(srcDir, fileName);
             Files.write(sourceFile.toPath(), source.getBytes(StandardCharsets.UTF_8));
@@ -59,6 +57,7 @@ public class JavaCompiler {
                     "-encoding", "UTF-8",
                     "-proc:none",
                     "-nowarn",
+                    "-bootclasspath", bootPath,
                     "-d", classDir.getAbsolutePath(),
                     sourceFile.getAbsolutePath()
             };
@@ -96,6 +95,28 @@ public class JavaCompiler {
         } catch (Throwable t) {
             return new Result(false, describe(t));
         }
+    }
+
+    /**
+     * Looks for Android's built-in Java core library files.
+     * Returns them joined with ':' (the separator the compiler expects),
+     * or null if none are readable.
+     */
+    private static String findAndroidCoreLibraries() {
+        String[] names = {
+                "core-oj.jar",
+                "core-libart.jar",
+                "core-icu4j.jar"
+        };
+        StringBuilder sb = new StringBuilder();
+        for (String name : names) {
+            File f = new File("/system/framework/" + name);
+            if (f.exists() && f.canRead()) {
+                if (sb.length() > 0) sb.append(':');
+                sb.append(f.getAbsolutePath());
+            }
+        }
+        return sb.length() == 0 ? null : sb.toString();
     }
 
     private static String describe(Throwable t) {
