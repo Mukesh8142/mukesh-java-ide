@@ -30,7 +30,9 @@ public class JavaCompiler {
     /**
      * Compiles one Java source file offline.
      * Step 1: ECJ turns the source into .class files.
-     * Step 2: D8 turns the .class files into .dex (Android bytecode).
+     * Step 2: D8 turns the .class files into Android bytecode (.dex).
+     * Any failure, including serious JVM errors, is returned as text
+     * so the app shows it instead of closing.
      */
     public static Result compile(File workDir, String fileName, String source) {
         try {
@@ -91,9 +93,26 @@ public class JavaCompiler {
                     + "Class files: " + classFiles.size() + "\n"
                     + "Converted for Android: yes");
 
-        } catch (Exception e) {
-            return new Result(false, "Compiler crashed: " + e);
+        } catch (Throwable t) {
+            return new Result(false, describe(t));
         }
+    }
+
+    private static String describe(Throwable t) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Compiler stopped with an error:\n\n");
+        sb.append(t.getClass().getName()).append("\n");
+        sb.append(t.getMessage()).append("\n\n");
+        StackTraceElement[] trace = t.getStackTrace();
+        int shown = Math.min(8, trace.length);
+        for (int i = 0; i < shown; i++) {
+            sb.append("at ").append(trace[i]).append("\n");
+        }
+        if (t.getCause() != null) {
+            sb.append("\nCaused by: ").append(t.getCause().getClass().getName())
+              .append(": ").append(t.getCause().getMessage());
+        }
+        return sb.toString();
     }
 
     private static void collectClassFiles(File dir, List<Path> result) {
