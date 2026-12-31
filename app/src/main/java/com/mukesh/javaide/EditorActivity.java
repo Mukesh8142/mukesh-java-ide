@@ -4,6 +4,11 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
+
+import com.mukesh.javaide.compiler.JavaCompiler;
+
+import java.io.File;
 
 import io.github.rosemoe.sora.langs.java.JavaLanguage;
 import io.github.rosemoe.sora.widget.CodeEditor;
@@ -22,6 +27,7 @@ public class EditorActivity extends Activity {
     private static final float MAX_FONT_SIZE = 30f;
 
     private CodeEditor editor;
+    private TextView outputText;
     private float fontSize = 14f;
 
     @Override
@@ -30,6 +36,7 @@ public class EditorActivity extends Activity {
         setContentView(R.layout.activity_editor);
 
         editor = findViewById(R.id.code_editor);
+        outputText = findViewById(R.id.output_text);
         editor.setColorScheme(new SchemeDarcula());
         editor.setEditorLanguage(new JavaLanguage());
         editor.setLineNumberEnabled(true);
@@ -48,6 +55,19 @@ public class EditorActivity extends Activity {
         setupButton(R.id.btn_paste, v -> editor.pasteText());
         setupButton(R.id.btn_font_minus, v -> changeFontSize(-2f));
         setupButton(R.id.btn_font_plus, v -> changeFontSize(2f));
+        setupButton(R.id.btn_compile, v -> compileCode());
+    }
+
+    private void compileCode() {
+        // Read the editor text on the screen thread, then compile in the background.
+        String code = editor.getText().toString();
+        outputText.setText("Compiling...");
+
+        new Thread(() -> {
+            File workDir = new File(getFilesDir(), "build");
+            JavaCompiler.Result result = JavaCompiler.compile(workDir, "Main.java", code);
+            runOnUiThread(() -> outputText.setText(result.message));
+        }).start();
     }
 
     private void setupButton(int id, View.OnClickListener listener) {
