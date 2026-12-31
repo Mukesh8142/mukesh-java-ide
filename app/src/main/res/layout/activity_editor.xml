@@ -142,4 +142,30 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
+    <Button
+        android:id="@+id/btn_compile"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:text="Compile"
+        android:textColor="@color/mukesh_white"
+        android:backgroundTint="@color/mukesh_orange" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:background="@color/mukesh_black"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/output_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="Press Compile to check your code."
+            android:textSize="13sp"
+            android:textColor="@color/mukesh_text_secondary" />
+
+    </ScrollView>
+
 </LinearLayout>
